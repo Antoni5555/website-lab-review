@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Лента записей{% endblock %}
+{% block title %}Лента товаров{% endblock %}
 
 {% block content %}
-
-<h1 class="mb-4">Лента товаров</h1>
+<section class="mb-5 text-center text-light">
+  <h1 class="display-5 fw-bold mb-3">
+    КЛАВИАТУРЫ<br>КАК ИНСТРУМЕНТ
+  </h1>
+</section>
 
 <div class="row">
   {% for post in posts %}
@@ -12,7 +15,7 @@
     {% cycle '1.png' '2.png' '3.png' '4.png' '5.png' '6.png' '7.png' as product_image silent %}
 
     <div class="col-12 col-md-4 mb-4">
-      <article class="card border rounded p-3 h-100 d-flex flex-column">
+      <article class="card p-3 h-100 d-flex flex-column">
 
         <h5 class="text-dark">{{ post.title }}</h5>
         <img

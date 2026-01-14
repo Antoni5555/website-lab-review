@@ -15,7 +15,7 @@ body {
 
 main {
   flex: 1;
-  padding-top: 130px; /* высота всей шапки */
+  padding-top: 120px;
 }
 
 /* ----- HEADER ----- */
@@ -115,4 +115,8 @@ main {
   background-color: #ec5748;
   border-color: #ec5748;
   color: #fff;
+}
+
+.card {
+  border-radius: 0.75rem;
 }
