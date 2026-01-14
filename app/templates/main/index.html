@@ -2,14 +2,14 @@
 {% block title %}Лента записей{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Лента записей</h1>
+<h1 class="mb-4">Лента товаров</h1>
 
 <div class="row">
   {% for post in posts %}
     <div class="col-12 col-md-4 mb-4">
-      <article class="border rounded p-3 h-100">
-        <h5>{{ post.title }}</h5>
+      <article class="card border rounded p-3 h-100 d-flex flex-column">
 
+        <h5 class="text-dark">{{ post.title }}</h5>
         <ul class="list-unstyled small text-muted">
           <li>Место: {{ post.location }}</li>
           <li>Дата: {{ post.date }}</li>
@@ -21,9 +21,9 @@
           </li>
         </ul>
 
-        <p>{{ post.text|truncatewords:12 }}</p>
+        <p class="text-dark">{{ post.text|truncatewords:12 }}</p>
 
-        <a href="{% url 'main:post_detail' post.id %}" class="btn btn-sm btn-outline-primary">
+        <a href="{% url 'main:post_detail' post.id %}" class="btn btn-sm btn btn-danger mt-auto">
           Читать полностью
         </a>
       </article>
