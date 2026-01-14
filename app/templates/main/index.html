@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Лента записей{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Лента записей</h1>
+
+<div class="row">
+  {% for post in posts %}
+    <div class="col-12 col-md-4 mb-4">
+      <article class="border rounded p-3 h-100">
+        <h5>{{ post.title }}</h5>
+
+        <ul class="list-unstyled small text-muted">
+          <li>Место: {{ post.location }}</li>
+          <li>Дата: {{ post.date }}</li>
+          <li>
+            Категория:
+            <a href="{% url 'main:category_posts' post.category %}">
+              {{ post.category }}
+            </a>
+          </li>
+        </ul>
+
+        <p>{{ post.text|truncatewords:12 }}</p>
+
+        <a href="{% url 'main:post_detail' post.id %}" class="btn btn-sm btn-outline-primary">
+          Читать полностью
+        </a>
+      </article>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
