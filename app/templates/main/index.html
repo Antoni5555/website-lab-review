@@ -10,31 +10,31 @@
 </section>
 
 <div class="row">
-  {% for post in posts %}
+  {% for product in products %}
 
     {% cycle '1.png' '2.png' '3.png' '4.png' '5.png' '6.png' '7.png' as product_image silent %}
 
     <div class="col-12 col-md-4 mb-4">
       <article class="card p-3 h-100 d-flex flex-column">
 
-        <h5 class="text-dark">{{ post.title }}</h5>
+        <h5 class="text-dark">{{ product.title }}</h5>
         <img
         src="{% static 'img/product/' %}{{ product_image }}"
         class="card-img-top mb-2"
-        alt="{{ post.title }}"
+        alt="{{ product.title }}"
         >
         <ul class="list-unstyled small text-muted">
-          <li>Место: {{ post.location }}</li>
-          <li>Дата: {{ post.date }}</li>
+          <li>Место: {{ product.location }}</li>
+          <li>Дата: {{ product.date }}</li>
           <li>
             Категория:
-            <a href="{% url 'main:category_posts' post.category %}">
-              {{ post.category }}
+            <a href="{% url 'main:category_products' product.category %}">
+              {{ product.category }}
             </a>
           </li>
         </ul>
-        <p class="text-dark">{{ post.text|truncatewords:12 }}</p>
-        <a href="{% url 'main:post_detail' post.id %}" class="btn btn-sm btn btn-danger mt-auto">
+        <p class="text-dark">{{ product.text|truncatewords:12 }}</p>
+        <a href="{% url 'main:product_detail' product.id %}" class="btn btn-sm btn btn-danger mt-auto">
           Читать полностью
         </a>
       </article>

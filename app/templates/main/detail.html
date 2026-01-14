@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}{{ post.location }} - {{ post.date }}{% endblock %}
+{% block title %}{{ product.location }} - {{ product.date }}{% endblock %}
 
 {% block content %}
   <article>
-    <h5>{{ post.title }}</h5>
+    <h5>{{ product.title }}</h5>
     <ul>
-      <li>Место: {{ post.location }}</li>
-      <li>Дата: {{ post.date }}</li>
+      <li>Место: {{ product.location }}</li>
+      <li>Дата: {{ product.date }}</li>
       <li>
         Категория:
-        <a href="{% url 'main:category_posts' post.category %}">
-          {{ post.category }}
+        <a href="{% url 'main:category_products' product.category %}">
+          {{ product.category }}
         </a>
       </li>
     </ul>
 
-    <p>{{ post.text|linebreaksbr }}</p>
+    <p>{{ product.text|linebreaksbr }}</p>
   </article>
 {% endblock %}

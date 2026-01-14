@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import Http404
 
-posts = [
+products = [
     {
         'id': 0,
         'title': 'KeyForge One',
@@ -210,29 +210,29 @@ posts = [
 ]
 
 
-posts_by_id = {post['id']: post for post in posts}
+products_by_id = {product['id']: product for product in products}
 
 
 def index(request):
     """Возвращает HTML-страницу с перечнем публикаций."""
     template = 'main/index.html'
-    context = {'posts': reversed(posts)}
+    context = {'products': reversed(products)}
     return render(request, template, context)
 
 
-def post_detail(request, id):
+def product_detail(request, id):
     """
     Отображает страницу с деталями
     публикации или вызывает 404, если пост не найден.
     """
     template = 'main/detail.html'
-    if id not in posts_by_id:
+    if id not in products_by_id:
         raise Http404('Публикация не найдена')
-    context = {'post': posts_by_id[id]}
+    context = {'product': products_by_id[id]}
     return render(request, template, context)
 
 
-def category_posts(request, category_slug):
+def category_products(request, category_slug):
     """Отображает страницу с публикациями выбранной категории."""
     template = 'main/category.html'
     context = {'category': category_slug}
