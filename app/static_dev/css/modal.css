@@ -79,6 +79,11 @@
   cursor: pointer;
 }
 
+.nav-link.active {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
 /* MODAL MOBILE */
 @media (max-width: 767px) {
   .modal-window {

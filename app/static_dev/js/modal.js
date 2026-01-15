@@ -40,7 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // helpers
   const isSubmitted = () => sessionStorage.getItem(FORM_DONE);
-  const canAutoShow = () => !sessionStorage.getItem(AUTO_SHOWN) && !isSubmitted();
+  const canAutoShow = () =>
+    !sessionStorage.getItem(AUTO_SHOWN) && !isSubmitted();
 
   // modal control
   const openModal = type => {
@@ -54,6 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.classList.add('is-hidden');
     document.body.classList.remove('modal-open');
     content.innerHTML = '';
+
+    // убрать active с кнопки "Связаться"
+    contactBtn?.classList.remove('active');
   };
 
   // auto modals
@@ -65,11 +69,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // events: close
   closeBtn.addEventListener('click', closeModal);
-  overlay.addEventListener('click', e => e.target === overlay && closeModal());
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
 
-  // header button
+  // header button (active + modal)
   contactBtn?.addEventListener('click', e => {
     e.preventDefault();
+
+    // убрать active у всех пунктов меню
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+    });
+
+    // добавить active кнопке "Связаться"
+    contactBtn.classList.add('active');
+
+    // открыть модалку
     if (!isSubmitted()) openModal('contact');
   });
 
