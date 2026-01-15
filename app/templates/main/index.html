@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Лента товаров{% endblock %}
 
 {% block content %}
@@ -9,37 +8,29 @@
   </h1>
 </section>
 
-<!-- Фильтры и поиск -->
 <div class="card mb-4 p-3">
-  <div class="row">
-    <div class="col-md-8">
-      <form method="get" action="{% url 'main:index' %}" class="row g-2">
-        <div class="col-md-4">
-          <select name="category" class="form-select" onchange="this.form.submit()">
-            <option value="">Все категории</option>
-            {% for category in categories %}
-              <option value="{{ category }}" 
-                      {% if current_category == category %}selected{% endif %}>
-                {{ category }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-        <div class="col-md-3">
-          <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-danger">Применить</button>
-            <a href="{% url 'main:index' %}" class="btn btn-outline-secondary">Сбросить</a>
-          </div>
-        </div>
-      </form>
-    </div>
-    <div class="col-md-4 text-end  mt-2">
-      <small class="text-muted">Найдено товаров: {{ products|length }}</small>
-    </div>
-  </div>
+  <form method="get" action="{% url 'main:index' %}" class="d-flex gap-3 align-items-center">
+    <select name="category" class="form-select w-auto" onchange="this.form.submit()">
+      <option value="">Все категории</option>
+      {% for category in categories %}
+        <option value="{{ category }}"
+                {% if current_category == category %}selected{% endif %}>
+          {{ category }}
+        </option>
+      {% endfor %}
+    </select>
+
+    {% if current_category %}
+      <a href="{% url 'main:index' %}" class="btn btn-outline-secondary">
+        Сбросить
+      </a>
+    {% endif %}
+
+    <small class="text-muted ms-auto">
+      Найдено товаров: {{ products|length }}
+    </small>
+  </form>
 </div>
 
-<!-- Включаем список товаров -->
 {% include "includes/product_list.html" with products=products %}
-
 {% endblock %}

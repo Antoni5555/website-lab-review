@@ -1,28 +1,14 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Категория: {{ category }}{% endblock %}
 
 {% block content %}
 <div class="mb-4">
-  <div class="d-flex justify-content-between align-items-center">
-    <h1>Категория: {{ category }}</h1>
-  </div>
-  
-  <!-- Форма поиска внутри категории -->
-  <div class="row mt-3">
-    <div class="col-md-6">
-      <form method="get" action="{% url 'main:category_products' category %}" class="input-group">
-        {% if search_query %}
-          <a href="{% url 'main:category_products' category %}" class="btn btn-outline-secondary">Сбросить</a>
-        {% endif %}
-      </form>
-    </div>
-  </div>
-  
-  <p class="text-muted mt-2">Товаров в категории: {{ products|length }}</p>
+  <h1>Категория: {{ category }}</h1>
+
+  <p class="text-muted">
+    Товаров в категории: {{ products|length }}
+  </p>
 </div>
 
-<!-- Включаем список товаров -->
 {% include "includes/product_list.html" with products=products %}
-
 {% endblock %}

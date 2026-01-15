@@ -2,53 +2,49 @@
 {% with request.resolver_match.view_name as view_name %}
 
 <header class="site-header">
-  <!-- TOP HEADER -->
+  <!-- TOP -->
   <div class="header-top">
     <div class="marquee">
       KEYBOARD • МЫСЛИ • СКОРОСТЬ • СТИЛЬ • KEYBOARD
     </div>
   </div>
-
-  <!-- MIDDLE HEADER -->
+  <!-- MIDDLE -->
   <div class="header-middle">
-    <div class="middle-content">
-      <span>СВИТЧИ • КЕЙКАПЫ • ФОРМАТЫ • ЗВУК • ОЩУЩЕНИЯ • КАСТОМ • ИНДИВИДУАЛЬНОСТЬ</span>
-    </div>
+    <span>
+      СВИТЧИ • КЕЙКАПЫ • ФОРМАТЫ • ЗВУК • ОЩУЩЕНИЯ • КАСТОМ • ИНДИВИДУАЛЬНОСТЬ
+    </span>
   </div>
-
-  <!-- BOTTOM HEADER -->
+  <!-- BOTTOM -->
   <div class="header-bottom">
-    <nav class="navbar navbar-light">
+    <nav class="navbar">
       <div class="container">
         <a class="navbar-brand" href="{% url 'main:index' %}">
-          <img src="{% static 'img/logo.png' %}" width="30" height="30" class="d-inline-block align-top" alt="">
+          <img src="{% static 'img/logo.png' %}" width="30" height="30" alt="">
           KEYBOARD
-        </a>        
+        </a>
         <ul class="nav nav-pills">
           <li class="nav-item">
-            <a class="nav-link
-              {% if view_name  == 'main:index' %}active{% endif %}"
-              href="{% url 'main:index' %}">
+            <a class="nav-link {% if view_name == 'main:index' %}active{% endif %}"
+               href="{% url 'main:index' %}">
               Витрина
             </a>
           </li>
-          <li class="nav-item">              
-            <a class="nav-link
-              {% if view_name  == 'pages:about' %}active{% endif %}"
-              href="{% url 'pages:about' %}">
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'pages:about' %}active{% endif %}"
+               href="{% url 'pages:about' %}">
               О проекте
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link
-            {% if view_name  == 'pages:rules' %}active{% endif %}"
-            href="#" id="contact-modal-btn">
+            <a class="nav-link {% if view_name == 'pages:rules' %}active{% endif %}"
+               href="#" id="contact-modal-btn">
               Связаться
             </a>
           </li>
-        </ul>      
+        </ul>
       </div>
     </nav>
   </div>
 </header>
-{% endwith %} 
+
+{% endwith %}
