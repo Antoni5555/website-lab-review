@@ -1,31 +1,82 @@
+/* overlay */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
   z-index: 1050;
-}
-
-.modal-window {
-  background: #fff;
-  max-width: 500px;
-  width: 90%;
-  padding: 20px;
-  position: relative;
-}
-
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
 }
 
 .is-hidden {
   display: none;
+}
+
+/* window */
+.modal-window {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* close */
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #ff4d4d;
+}
+
+/* content */
+.modal-window form {
+  margin-top: 12px;
+}
+
+.modal-window input,
+.modal-window textarea,
+.modal-window select,
+.modal-window button:not(.modal-close) {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* fields */
+.modal-window input,
+.modal-window textarea,
+.modal-window select {
+  background: #2a2a2a;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+.modal-window input:focus,
+.modal-window textarea:focus,
+.modal-window select:focus {
+  outline: none;
+  border-color: #ff4d4d;
+}
+
+/* button */
+.modal-window button:not(.modal-close) {
+  margin-top: 10px;
+  border: none;
+  background: #ff4d4d;
+  color: #fff;
+  cursor: pointer;
 }

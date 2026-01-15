@@ -1,0 +1,42 @@
+{% load static %}
+
+<div class="row">
+  {% for product in products %}
+    {% cycle '1.png' '2.png' '3.png' '4.png' '5.png' '6.png' '7.png' as product_image silent %}
+    
+    <div class="col-12 col-md-4 mb-4">
+      <article class="card p-3 h-100 d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h5 class="text-dark mb-0">{{ product.title }}</h5>
+        </div>
+        <img
+          src="{% static 'img/product/' %}{{ product_image }}"
+          class="card-img-top mb-2"
+          alt="{{ product.title }}"
+          style="height: 200px; object-fit: cover;"
+        >
+        <ul class="list-unstyled small text-muted mb-2">
+          <li>Место: {{ product.location }}</li>
+          <li>Дата: {{ product.date }}</li>
+          <li>
+            Категория:
+            <a href="{% url 'main:category_products' product.category %}">
+                <span class="badge bg-secondary">{{ product.category }}</span>
+            </a>
+          </li>
+        </ul>
+        <p class="text-dark">{{ product.text|truncatewords:12 }}</p>
+        <a href="{% url 'main:product_detail' product.id %}" class="btn btn-sm btn-danger mt-auto">
+          Читать полностью
+        </a>
+      </article>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">
+        <h5>Товары не найдены</h5>
+        <p>Попробуйте изменить параметры поиска или выберите другую категорию.</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>

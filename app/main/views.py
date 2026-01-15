@@ -1,222 +1,41 @@
 from django.shortcuts import render
 from django.http import Http404
 
-products = [
-    {
-        'id': 0,
-        'title': 'KeyForge One',
-        'location': 'Шоурум KeyForge',
-        'date': '12 января 2023 года',
-        'category': 'mechanical',
-        'text': '''Механическая клавиатура с алюминиевым корпусом
-                и линейными свитчами. Глубокий, мягкий звук
-                и высокая стабильность делают её отличным
-                выбором для ежедневной работы и набора текста.''',
-    },
-    {
-        'id': 1,
-        'title': 'AirType Wireless',
-        'location': 'Онлайн-магазин',
-        'date': '3 февраля 2023 года',
-        'category': 'wireless',
-        'text': '''Беспроводная клавиатура с минимальной задержкой.
-                Работает по Bluetooth и радиоканалу,
-                подходит для офиса и дома.
-                Аккумулятора хватает на несколько дней.''',
-    },
-    {
-        'id': 2,
-        'title': 'SlimKey Pro',
-        'location': 'Шоурум',
-        'date': '15 февраля 2023 года',
-        'category': 'office',
-        'text': '''Тонкая клавиатура с низкопрофильными клавишами.
-                Короткий ход снижает нагрузку на пальцы,
-                а лаконичный дизайн отлично вписывается
-                в современное рабочее пространство.''',
-    },
-    {
-        'id': 3,
-        'title': 'Strike RGB',
-        'location': 'Игровая зона',
-        'date': '1 марта 2023 года',
-        'category': 'gaming',
-        'text': '''Игровая клавиатура с настраиваемой RGB-подсветкой.
-                Быстрый отклик, поддержка макросов
-                и усиленный корпус для интенсивных сессий.''',
-    },
-    {
-        'id': 4,
-        'title': 'ErgoFlow',
-        'location': 'Магазин',
-        'date': '10 марта 2023 года',
-        'category': 'office',
-        'text': '''Эргономичная клавиатура с изогнутой формой.
-                Помогает снизить нагрузку на запястья
-                при длительной работе за компьютером.''',
-    },
-    {
-        'id': 5,
-        'title': 'Custom 75',
-        'location': 'Мастерская',
-        'date': '22 марта 2023 года',
-        'category': 'mechanical',
-        'text': '''Кастомная клавиатура формата 75%.
-                Возможность выбора свитчей и кейкапов
-                делает её отличным вариантом для тех,
-                кто хочет уникальное рабочее устройство.''',
-    },
-    {
-        'id': 6,
-        'title': 'Office Basic',
-        'location': 'Офисный отдел',
-        'date': '5 апреля 2023 года',
-        'category': 'office',
-        'text': '''Классическая мембранная клавиатура
-                для повседневных задач.
-                Надёжная, тихая и простая в использовании.''',
-    },
-    {
-        'id': 7,
-        'title': 'Compact TKL',
-        'location': 'Магазин',
-        'date': '18 апреля 2023 года',
-        'category': 'mechanical',
-        'text': '''Клавиатура без цифрового блока.
-                Экономит место на столе,
-                сохраняя удобство и привычную раскладку.''',
-    },
-    {
-        'id': 8,
-        'title': 'Silent Touch',
-        'location': 'Онлайн-магазин',
-        'date': '30 апреля 2023 года',
-        'category': 'office',
-        'text': '''Тихая клавиатура для работы в ночное время
-                или в общем пространстве.
-                Минимальный уровень шума при нажатии.''',
-    },
-    {
-        'id': 9,
-        'title': 'SplitWave',
-        'location': 'Шоурум',
-        'date': '12 мая 2023 года',
-        'category': 'office',
-        'text': '''Раздельная клавиатура для комфортного набора.
-                Улучшает положение рук и снижает усталость
-                при длительном использовании.''',
-    },
-    {
-        'id': 10,
-        'title': 'Mini 60',
-        'location': 'Магазин',
-        'date': '25 мая 2023 года',
-        'category': 'mechanical',
-        'text': '''Компактная клавиатура формата 60%.
-                Отлично подойдёт для мобильных рабочих мест
-                и небольших столов.''',
-    },
-    {
-        'id': 11,
-        'title': 'Backlit Pro',
-        'location': 'Онлайн-магазин',
-        'date': '7 июня 2023 года',
-        'category': 'office',
-        'text': '''Клавиатура с мягкой белой подсветкой.
-                Удобна для работы при слабом освещении
-                и не отвлекает от процесса.''',
-    },
-    {
-        'id': 12,
-        'title': 'LabKey X',
-        'location': 'Лаборатория',
-        'date': '19 июня 2023 года',
-        'category': 'mechanical',
-        'text': '''Экспериментальная модель с нестандартной
-                раскладкой клавиш. Подойдёт энтузиастам,
-                готовым попробовать новый подход к набору.''',
-    },
-    {
-        'id': 13,
-        'title': 'WorkLine',
-        'location': 'Офисный отдел',
-        'date': '2 июля 2023 года',
-        'category': 'office',
-        'text': '''Строгая офисная клавиатура без лишних деталей.
-                Чёткий ход клавиш и сдержанный дизайн
-                для сосредоточенной работы.''',
-    },
-    {
-        'id': 14,
-        'title': 'Neon RGB',
-        'location': 'Игровая зона',
-        'date': '16 июля 2023 года',
-        'category': 'gaming',
-        'text': '''Яркая клавиатура с полной RGB-подсветкой.
-                Поддерживает синхронизацию с другими
-                игровыми устройствами.''',
-    },
-    {
-        'id': 15,
-        'title': 'Retro Type',
-        'location': 'Магазин',
-        'date': '28 июля 2023 года',
-        'category': 'mechanical',
-        'text': '''Клавиатура в винтажном стиле
-                с характерным щелчком клавиш.
-                Сочетает ретро-дизайн и современные технологии.''',
-    },
-    {
-        'id': 16,
-        'title': 'Connect BT',
-        'location': 'Онлайн-магазин',
-        'date': '9 августа 2023 года',
-        'category': 'wireless',
-        'text': '''Bluetooth-клавиатура с поддержкой
-                нескольких устройств.
-                Удобно переключаться между ноутбуком,
-                планшетом и смартфоном.''',
-    },
-    {
-        'id': 17,
-        'title': 'Travel Key',
-        'location': 'Магазин',
-        'date': '21 августа 2023 года',
-        'category': 'wireless',
-        'text': '''Лёгкая и компактная клавиатура
-                для поездок и работы вне дома.
-                Простая, надёжная и удобная.''',
-    },
-    {
-        'id': 18,
-        'title': 'Ortho Grid',
-        'location': 'Шоурум',
-        'date': '3 сентября 2023 года',
-        'category': 'mechanical',
-        'text': '''Ортолинейная клавиатура с ровной сеткой клавиш.
-                Помогает улучшить точность набора
-                и снизить количество ошибок.''',
-    },
-    {
-        'id': 19,
-        'title': 'Daily Pro',
-        'location': 'Онлайн-магазин',
-        'date': '15 сентября 2023 года',
-        'category': 'office',
-        'text': '''Универсальная клавиатура на каждый день.
-                Сбалансированное сочетание удобства,
-                качества сборки и цены.''',
-    },
-]
+from .data import products, products_by_id
 
 
-products_by_id = {product['id']: product for product in products}
+def filter_products(category=None):
+    """Фильтрует товары по категории."""
+    if not category:
+        return products
+    return [
+        product for product in products
+        if product['category'] == category
+    ]
 
 
 def index(request):
-    """Возвращает HTML-страницу с перечнем публикаций."""
+    """Возвращает HTML-страницу товаров с возможностью фильтрации."""
     template = 'main/index.html'
-    context = {'products': reversed(products)}
+    category = request.GET.get('category')
+    filtered_products = filter_products(category)
+    categories = sorted({product['category'] for product in products})
+    context = {
+        'products': list(reversed(filtered_products)),
+        'categories': categories,
+        'current_category': category,
+    }
+    return render(request, template, context)
+
+
+def category_products(request, category_slug):
+    """Отображает страницу с публикациями выбранной категории."""
+    template = 'main/category.html'
+    products = filter_products(category=category_slug)
+    context = {
+        'category': category_slug,
+        'products': products,
+    }
     return render(request, template, context)
 
 
@@ -229,11 +48,4 @@ def product_detail(request, id):
     if id not in products_by_id:
         raise Http404('Публикация не найдена')
     context = {'product': products_by_id[id]}
-    return render(request, template, context)
-
-
-def category_products(request, category_slug):
-    """Отображает страницу с публикациями выбранной категории."""
-    template = 'main/category.html'
-    context = {'category': category_slug}
     return render(request, template, context)

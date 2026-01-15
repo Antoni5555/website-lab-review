@@ -9,37 +9,37 @@
   </h1>
 </section>
 
-<div class="row">
-  {% for product in products %}
-
-    {% cycle '1.png' '2.png' '3.png' '4.png' '5.png' '6.png' '7.png' as product_image silent %}
-
-    <div class="col-12 col-md-4 mb-4">
-      <article class="card p-3 h-100 d-flex flex-column">
-
-        <h5 class="text-dark">{{ product.title }}</h5>
-        <img
-        src="{% static 'img/product/' %}{{ product_image }}"
-        class="card-img-top mb-2"
-        alt="{{ product.title }}"
-        >
-        <ul class="list-unstyled small text-muted">
-          <li>Место: {{ product.location }}</li>
-          <li>Дата: {{ product.date }}</li>
-          <li>
-            Категория:
-            <a href="{% url 'main:category_products' product.category %}">
-              {{ product.category }}
-            </a>
-          </li>
-        </ul>
-        <p class="text-dark">{{ product.text|truncatewords:12 }}</p>
-        <a href="{% url 'main:product_detail' product.id %}" class="btn btn-sm btn btn-danger mt-auto">
-          Читать полностью
-        </a>
-      </article>
+<!-- Фильтры и поиск -->
+<div class="card mb-4 p-3">
+  <div class="row">
+    <div class="col-md-8">
+      <form method="get" action="{% url 'main:index' %}" class="row g-2">
+        <div class="col-md-4">
+          <select name="category" class="form-select" onchange="this.form.submit()">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+              <option value="{{ category }}" 
+                      {% if current_category == category %}selected{% endif %}>
+                {{ category }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Применить</button>
+            <a href="{% url 'main:index' %}" class="btn btn-outline-secondary">Сбросить</a>
+          </div>
+        </div>
+      </form>
     </div>
-
-  {% endfor %}
+    <div class="col-md-4 text-end  mt-2">
+      <small class="text-muted">Найдено товаров: {{ products|length }}</small>
+    </div>
+  </div>
 </div>
+
+<!-- Включаем список товаров -->
+{% include "includes/product_list.html" with products=products %}
+
 {% endblock %}
