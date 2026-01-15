@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       footer: `
         <h3>Специальное предложение</h3>
         <p>Вы долистали до конца страницы</p>
+        <p>Теперь вам доступна скидка 50%</p>
       `,
       contact: `
         <h3>Связаться с нами</h3>
@@ -59,12 +60,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // =====================
     function openModal(type) {
       modalContent.innerHTML = templates[type];
-      overlay.classList.remove('hidden');
+      overlay.classList.remove('is-hidden');
       document.body.classList.add('modal-open');
     }
   
     function closeModal() {
-      overlay.classList.add('hidden');
+      overlay.classList.add('is-hidden');
       document.body.classList.remove('modal-open');
       modalContent.innerHTML = '';
     }

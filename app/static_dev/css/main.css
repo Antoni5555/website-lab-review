@@ -1,6 +1,7 @@
 /* ----- BASE ----- */
 
-html, body {
+html,
+body {
   height: 100%;
 }
 
@@ -17,34 +18,31 @@ main {
   flex: 1;
   padding-top: 120px;
 }
+
 .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.6);
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .6);
+}
+
+.modal-window {
+  background: #fff;
+  max-width: 500px;
+  margin: auto;
+}
+
+@media (min-width: 768px) {
+  body.modal-open main {
+    filter: blur(4px);
   }
-  
+}
+
+@media (max-width: 767px) {
   .modal-window {
-    background: #fff;
-    max-width: 500px;
-    margin: auto;
+    width: 100vw;
+    height: 100vh;
   }
-  
-  @media (min-width: 768px) {
-    body.modal-open main {
-      filter: blur(4px);
-    }
-  }
-  
-  @media (max-width: 767px) {
-    .modal-window {
-      width: 100vw;
-      height: 100vh;
-    }
-  }
-  
-  .hidden {
-    display: none;
-  }
+}
 
 /* ----- HEADER ----- */
 
@@ -153,6 +151,7 @@ main {
   background-color: #dc3545;
   color: #fff;
 }
+
 .popover-header {
   background-color: #dc3545;
   color: #fff;
