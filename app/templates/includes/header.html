@@ -22,7 +22,13 @@
           <img src="{% static 'img/logo.png' %}" width="30" height="30" alt="">
           KEYBOARD
         </a>
-        <ul class="nav nav-pills">
+        <!-- BURGER -->
+        <button class="burger" data-burger aria-label="Меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav nav-pills navbar-menu" data-menu>
           <li class="nav-item">
             <a class="nav-link {% if view_name == 'main:index' %}active{% endif %}"
                href="{% url 'main:index' %}">
@@ -36,7 +42,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link {% if view_name == 'pages:rules' %}active{% endif %}"
+            <a class="nav-link"
                href="#" id="contact-modal-btn">
               Связаться
             </a>
@@ -45,6 +51,8 @@
       </div>
     </nav>
   </div>
+  <!-- OVERLAY -->
+  <div class="burger-overlay" data-overlay></div>
 </header>
 
 {% endwith %}

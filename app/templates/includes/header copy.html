@@ -1,0 +1,66 @@
+{% load static %}
+{% with request.resolver_match.view_name as view_name %}
+
+<header class="site-header">
+  <!-- TOP -->
+  <div class="header-top">
+    <div class="marquee">
+      KEYBOARD • МЫСЛИ • СКОРОСТЬ • СТИЛЬ • KEYBOARD
+    </div>
+  </div>
+
+  <!-- MIDDLE -->
+  <div class="header-middle">
+    <span class="header-middle-text">
+      СВИТЧИ • КЕЙКАПЫ • ФОРМАТЫ • ЗВУК • ОЩУЩЕНИЯ • КАСТОМ • ИНДИВИДУАЛЬНОСТЬ
+    </span>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="header-bottom">
+    <nav class="navbar">
+      <div class="container">
+
+        <a class="navbar-brand" href="{% url 'main:index' %}">
+          <img src="{% static 'img/logo.png' %}" width="30" height="30" alt="">
+          KEYBOARD
+        </a>
+
+        <!-- BURGER -->
+        <button class="burger" data-burger aria-label="Меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- MENU -->
+        <ul class="nav nav-pills navbar-menu" data-menu>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'main:index' %}active{% endif %}"
+               href="{% url 'main:index' %}">
+              Витрина
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'pages:about' %}active{% endif %}"
+               href="{% url 'pages:about' %}">
+              О проекте
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"
+               href="#" id="contact-modal-btn">
+              Связаться
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </nav>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="burger-overlay" data-overlay></div>
+</header>
+
+{% endwith %}

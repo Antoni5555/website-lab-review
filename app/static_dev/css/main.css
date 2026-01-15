@@ -1,5 +1,4 @@
-/* ----- BASE ----- */
-
+/* BASE */
 html,
 body {
   height: 100%;
@@ -19,38 +18,17 @@ main {
   padding-top: 120px;
 }
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, .6);
-}
-
-.modal-window {
-  background: #fff;
-  max-width: 500px;
-  margin: auto;
-}
-
-@media (min-width: 768px) {
+/* blur при открытой модалке */
+@media (min-width: 767px) {
   body.modal-open main {
     filter: blur(4px);
   }
 }
 
-@media (max-width: 767px) {
-  .modal-window {
-    width: 100vw;
-    height: 100vh;
-  }
-}
-
-/* ----- HEADER ----- */
-
+/* HEADER */
 .site-header {
   width: 100%;
 }
-
-/* ----- COMMON ----- */
 
 .header-top,
 .header-middle,
@@ -60,18 +38,15 @@ main {
   width: 100%;
 }
 
-/* ----- TOP ----- */
-
+/* TOP */
 .header-top {
   top: 0;
   height: 30px;
   background: #2c2c2c;
-  overflow: hidden;
-  white-space: nowrap;
   z-index: 1000;
-
   display: flex;
   align-items: center;
+  white-space: nowrap;
 }
 
 .marquee {
@@ -86,8 +61,7 @@ main {
   }
 }
 
-/* ----- MIDDLE ----- */
-
+/* MIDDLE */
 .header-middle {
   top: 30px;
   height: 25px;
@@ -95,14 +69,15 @@ main {
   text-align: center;
   transition: transform 0.3s ease;
   z-index: 900;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .header-middle.hidden {
   transform: translateY(-100%);
 }
 
-/* ----- BOTTOM ----- */
-
+/* BOTTOM */
 .header-bottom {
   top: 55px;
   height: 55px;
@@ -116,21 +91,75 @@ main {
   top: 30px;
 }
 
-/* ----- FOOTER JOKE ----- */
-
+/* FOOTER */
 .site-footer {
   background: #2c2c2c;
   color: #f6f6f6;
 }
 
+/* BURGER */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
 
+.burger span {
+  width: 25px;
+  height: 3px;
+  background: #2c2c2c;
+}
 
+/* BURGER OVERLAY */
+.burger-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+}
 
-/* ----- BOOTSTRAP ----- */
-.card-img-top {
-  height: 180px;
-  object-fit: cover;
-  border-radius: 0.375rem;
+/* MOBILE */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    background: #f6f6f6;
+    flex-direction: column;
+    padding: 10px 0;
+    z-index: 800;
+  }
+
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .burger-overlay.active {
+    display: block;
+  }
+
+  main {
+    padding-top: 110px;
+  }
+}
+
+/* BOOTSTRAP FIXES */
+.header-bottom .nav-link,
+.header-bottom .navbar-brand {
+  color: #2c2c2c;
+}
+
+.header-bottom .navbar-brand:hover {
+  color: #2c2c2c;
 }
 
 .header-bottom .nav-pills .nav-link.active {
@@ -147,11 +176,13 @@ main {
   border-radius: 0.75rem;
 }
 
-.popover {
-  background-color: #dc3545;
-  color: #fff;
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0.375rem;
 }
 
+.popover,
 .popover-header {
   background-color: #dc3545;
   color: #fff;
