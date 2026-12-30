@@ -40,8 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // helpers
   const isSubmitted = () => sessionStorage.getItem(FORM_DONE);
+  const isOpen = () => !overlay.classList.contains('is-hidden');
+  // не перебиваем открытое окно: в нём могут заполнять форму
   const canAutoShow = () =>
-    !sessionStorage.getItem(AUTO_SHOWN) && !isSubmitted();
+    !isOpen() && !sessionStorage.getItem(AUTO_SHOWN) && !isSubmitted();
 
   // modal control
   const openModal = type => {
@@ -71,6 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
   closeBtn.addEventListener('click', closeModal);
   overlay.addEventListener('click', e => {
     if (e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) closeModal();
   });
 
   // header button (active + modal)
